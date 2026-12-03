@@ -31,12 +31,12 @@ local function get_non_self_recycling_products(item_name)
 	local values = {}
 	local has_nontrivial = false
 
-	for _, product in pairs(recipe.results) do
+	for _, product in pairs(recipe.results or {}) do
 		if product.type == "item" then
 			local value = ((product.amount and math.floor(product.amount) or (product.amount_min + product.amount_max) / 2) + (product.extra_count_fraction or 0)) * (product.probability or 1)
 
 			local is_ingredient = false
-			for _, ingredient in pairs(recipe.ingredients) do
+			for _, ingredient in pairs(recipe.ingredients or {}) do
 				if ingredient.type == "item" and ingredient.name == product.name then
 					is_ingredient = true
 					break
@@ -98,7 +98,7 @@ end
 for type in pairs(defines.prototypes.item) do
   for _, item in pairs(data.raw[type] or {}) do
     ---@cast item data.ItemPrototype
-    local icons = item.icons and table.deepcopy(item.icons) or {{icon = item.icon, icon_size = item.icon_size}}
+    local icons = item.icons and table.deepcopy(item.icons) or {{icon = item.icon, icon_size = item.icon_size}} --[[@as data.IconData[] ]]
     icons[#icons+1] = {
       icon = "__downgrade-port__/graphics/icons/porting.png",
       icon_size = 40,
@@ -129,7 +129,7 @@ for type in pairs(defines.prototypes.item) do
       icon_size = item.icon_size,
       icons = item.icons,
       hidden = item.hidden and true or false,
-      -- hidden_in_factoriopedia = true,
+      hidden_in_factoriopedia = settings.startup["meltdown-facility-hide-in-factoriopedia"].value,
       hide_from_player_crafting = true,
       hide_from_signal_gui = true,
       categories = {"meltdown"},
