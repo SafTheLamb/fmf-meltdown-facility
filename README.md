@@ -9,5 +9,12 @@ Pairs well with [Downgrade port](https://mods.factorio.com/mod/downgrade-port)
 ## History
 This is a standalone implementation of the meltdown facility from [Inverted Quality](https://mods.factorio.com/mod/Inverted-Quality), using new 2.1 API tools for zero active runtime scripting. Thanks to [@thesixthroc](https://mods.factorio.com/user/thesixthroc) for allowing me to post this as a separate mod. All gameplay details are the same as implemented in Inverted Quality for 2.0.
 
+#### Meltdown facility graphics
+
+- **Creator**: [Hurricane](https://mods.factorio.com/user/Hurricane046)
+- **Source**: [Hurricane's Figma](https://shorturl.at/AFcDm)
+- **License**: [CC BY](https://creativecommons.org/licenses/by/4.0/)
+- **Changes**: No.
+
 My mods are made 100% by humans, with no computer generated code or graphics.
 If you have a mod idea, let me know and I can look into it.
