@@ -162,5 +162,5 @@ data:extend {
 }
 
 if mods["scraptk"] then
-  ScrapIndustry.categories["meltdown"] = {ignore=true}
+  ScrapIndustry.categories["meltdown"] = { ignore = true }
 end
